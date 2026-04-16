@@ -1,0 +1,52 @@
+#THIS FILE IS GENERATED FOR THE GAIT CHECKER PROGRAM FOR REPORT GENERATION IN REAL-TIME GAIT ANALYSIS
+
+#THIS FILE IS GENERATED FOR THE GAIT CHECKER PROGRAM FOR REPORT GENERATION IN REAL-TIME GAIT ANALYSIS
+
+def generate_report(results):
+    # Генерация детального отчета
+    print("=== Video Parameters ===")
+    print(f"Total frames captured: {results['total_frames']}")
+    print(f"Frames with joint data: {results['joint_data_frames']}")
+    print(f"Frames with movement: {results['walking_frames']}")
+    print(f"Valid frames used: {results['walking_frames']}")
+    print(f"Valid frame ratio: {results['frame_proportion']:.2f}")
+    print(f"Average joint visibility: {results['avg_landmark_visibility']:.2f}")
+    print(f"Estimated duration: {results['video_duration_seconds']:.2f} seconds")
+    print(f"Recording quality: {'✅ Valid' if results['suitability_status'] == 'Suitable' else '❌ Invalid'}")
+    print("Minimum requirements:")
+    print(f"  ≥ 90 valid frames with joint data and motion")
+    print(f"  Ratio ≥ 0.6, visibility > 0.4, duration ≥ 3.0 sec")
+    print("=== Gait Analysis ===")
+    if results['gait_category'] in ['error', 'insufficient_data']:
+        print(results['gait_message'])
+    else:
+        devs = results['deviations']
+        print("1. Step Width:")
+        print(f"   - Normal range: 0.08–0.18")
+        print(f"   - Value: {results['avg_normalized_step_width']:.2f}")
+        print(f"   - Deviation: {devs['step_width']:.2f}")
+        print("2. Abduction Angle Symmetry:")
+        print(f"   - Normal: <0.15")
+        print(f"   - Value: {results['avg_abduction_symmetry']:.2f}")
+        print(f"   - Deviation: {devs['abduction_symmetry']:.2f}")
+        print("3. Foot Angle Symmetry:")
+        print(f"   - Normal: <0.15")
+        print(f"   - Value: {results['avg_foot_symmetry']:.2f}")
+        print(f"   - Deviation: {devs['foot_symmetry']:.2f}")
+        print("4. Knee Movement Symmetry:")
+        print(f"   - Normal: >0.7")
+        print(f"   - Value: {results['knee_correlation']:.2f}")
+        print(f"   - Deviation: {devs['knee_symmetry']:.2f}")
+        print("5. Average Step Time:")
+        print(f"   - Normal: 0.4–1.2 s")
+        print(f"   - Value: {results['average_step_time']:.2f} s")
+        print(f"   - Deviation: {devs['rhythm']:.2f}")
+        print("6. Step Time Variability:")
+        print(f"   - Normal: <0.1 s")
+        print(f"   - Value: {results['step_time_variability']:.2f} s")
+        print(f"   - Deviation: {devs['rhythm_variability']:.2f}")
+        print("7. Asymmetry:")
+        print(f"   - Normal: <0.7")
+        print(f"   - Value: {devs['asymmetry']:.2f}")
+        print(f"Total deviation score: {results['total_deviation']:.2f}")
+        print(f"Gait category: {results['gait_category']}, {results['gait_message']}")
